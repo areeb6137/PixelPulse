@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html> 
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="generator" content="RocketCake">
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+&#160; &#160; const searchBox = document.getElementById("searchBox");
+&#160; &#160; const searchBtn = document.getElementById("searchBtn");
+
+&#160; &#160; if (!searchBox || !searchBtn) return;
+
+&#160; &#160; searchBox.addEventListener("keypress", function (e) {
+
+&#160; &#160; &#160; &#160; if (e.key === "Enter") {
+&#160; &#160; &#160; &#160; &#160; &#160; e.preventDefault();
+&#160; &#160; &#160; &#160; &#160; &#160; runSearch();
+&#160; &#160; &#160; &#160; }
+
+&#160; &#160; });
+
+&#160; &#160; searchBtn.addEventListener("click", runSearch);
+
+&#160; &#160; function runSearch() {
+
+&#160; &#160; &#160; &#160; const term = searchBox.value.trim();
+
+&#160; &#160; &#160; &#160; removeHighlights(document.body);
+
+&#160; &#160; &#160; &#160; if (term === "") return;
+
+&#160; &#160; &#160; &#160; highlightText(document.body, term);
+
+&#160; &#160; }
+
+&#160; &#160; function removeHighlights(element) {
+
+&#160; &#160; &#160; &#160; const highlights = element.querySelectorAll(".highlightSearch");
+
+&#160; &#160; &#160; &#160; highlights.forEach(span => {
+
+&#160; &#160; &#160; &#160; &#160; &#160; const parent = span.parentNode;
+
+&#160; &#160; &#160; &#160; &#160; &#160; parent.replaceChild(
+&#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; document.createTextNode(span.textContent),
+&#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; span
+&#160; &#160; &#160; &#160; &#160; &#160; );
+
+&#160; &#160; &#160; &#160; &#160; &#160; parent.normalize();
+
+&#160; &#160; &#160; &#160; });
+&#160; &#160; }
+
+&#160; &#160; function highlightText(element, term) {
+
+&#160; &#160; &#160; &#160; const regex = new RegExp("(" + escapeRegExp(term) + ")", "gi");
+
+&#160; &#160; &#160; &#160; walk(element);
+
+&#160; &#160; &#160; &#160; function walk(node) {
+
+&#160; &#160; &#160; &#160; &#160; &#160; if (
+&#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; node.nodeType === 1 &&
+&#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; (
+&#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160;&#160;HYPERLINK "http://node.id/"node.id&#160;=== "searchBox" ||
+&#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160;&#160;HYPERLINK "http://node.id/"node.id&#160;=== "searchBtn" ||
+&#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; node.tagName === "SCRIPT" ||
+&#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; node.tagName === "STYLE"
+&#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; )
+&#160; &#160; &#160; &#160; &#160; &#160; ) {
+&#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; return;
+&#160; &#160; &#160; &#160; &#160; &#160; }
+
+&#160; &#160; &#160; &#160; &#160; &#160; if (node.nodeType === 3) {
+
+&#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; if (regex.test(node.nodeValue)) {
+
+&#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; const span = document.createElement("span");
+
+&#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; span.innerHTML = node.nodeValue.replace(
+&#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; regex,
+&#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; '<span class="highlightSearch">$1</span>'
+&#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; );
+
+&#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; node.parentNode.replaceChild(span, node);
+&#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; }
+
+&#160; &#160; &#160; &#160; &#160; &#160; } else if (node.nodeType === 1) {
+
+&#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; Array.from(node.childNodes).forEach(walk);
+
+&#160; &#160; &#160; &#160; &#160; &#160; }
+&#160; &#160; &#160; &#160; }
+&#160; &#160; }
+
+&#160; &#160; function escapeRegExp(string) {
+
+&#160; &#160; &#160; &#160; return string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+&#160; &#160; }
+
+});
+
+</script>
+	<title></title>
+	<link rel="stylesheet" type="text/css" href="accordion._html.css?h=9fad4b23">
+</head>
+<body>
+<div class="textstyle1">
+<div id="menu_3c70b732"><div  id="menu_3c70b732_menualignmentwrapper" ><div  class="menuholder1"><a href="javascript:void(0);" tabindex="-1" aria-label="&#8801;" >
+	<div id="menuentry_2cc87846"  class="menustyle1 menu_3c70b732_mainMenuEntry mobileEntry">
+		<div class="menuentry_text1">
+  <span class="textstyle2">&#8801;</span>
+		</div>
+	</div>
+</a>
+<a href="index.html" style="text-decoration:none" tabindex="-1">
+	<div id="menuentry_3bca5026"  class="menustyle2 menu_3c70b732_mainMenuEntry normalEntry">
+		<div class="menuentry_text2">
+  <span class="textstyle3">Home</span>
+		</div>
+	</div>
+</a>
+<a href="javascript:void(0);" tabindex="-1" aria-label="Game Details" >
+	<div id="menuentry_3261fcc3"  class="menustyle3 menu_3c70b732_mainMenuEntry normalEntry">
+		<div class="menuentry_text2">
+  <span class="textstyle3">Game Details</span>
+		</div>
+	</div>
+</a>
+<a href="request_form.html" style="text-decoration:none" tabindex="-1">
+	<div id="menuentry_35965677"  class="menustyle4 menu_3c70b732_mainMenuEntry normalEntry">
+		<div class="menuentry_text2">
+  <span class="textstyle3">Request form</span>
+		</div>
+	</div>
+</a>
+<a href="javascript:void(0);" tabindex="-1" aria-label="" >
+	<div id="menuentry_7330b34f"  class="menustyle5 menu_3c70b732_mainMenuEntry normalEntry">
+		<div class="menuentry_text3">
+		</div>
+	</div>
+</a>
+<a href="javascript:void(0);" tabindex="-1" aria-label="" >
+	<div id="menuentry_59a0caff"  class="menustyle6 menu_3c70b732_mainMenuEntry normalEntry">
+		<div class="menuentry_text3">
+		</div>
+	</div>
+</a>
+
+	<script type="text/javascript" src="rc_images/wsp_menu.js"></script>
+	<script type="text/javascript">
+		var js_menu_3c70b732= new wsp_menu('menu_3c70b732', 'menu_3c70b732', 10, null, true, {generateAriaLabels: true, setUsefulTabIndices: true, mobileMenuIsFullscreen: true, mobileMenuCloseButtonColor: '#0A0A0A', menuPaddingUsed: 10, mobileMenuAnimations: ['fadeMenus'], closeWhenMouseOut: false} );
+
+		js_menu_3c70b732.createMenuForItem('menuentry_2cc87846', ["  <span class=\"textstyle4\">Home</span> ", 'index.html', '',
+		                                   "  <span class=\"textstyle4\">Game Details</span> ", 'javascript:void(0);', '',
+		                                   "  <span class=\"textstyle4\">Request form</span> ", 'request_form.html', '',
+		                                   "  <span class=\"textstyle4\"></span> ", 'javascript:void(0);', '',
+		                                   "  <span class=\"textstyle4\"></span> ", 'javascript:void(0);', '']
+		                                   , true);
+		js_menu_3c70b732.createMenuForItem('menuentry_3bca5026', []);
+		js_menu_3c70b732.createMenuForItem('menuentry_3261fcc3', []);
+		js_menu_3c70b732.createMenuForItem('menuentry_35965677', []);
+		js_menu_3c70b732.createMenuForItem('menuentry_7330b34f', []);
+		js_menu_3c70b732.createMenuForItem('menuentry_59a0caff', []);
+
+	</script>
+</div></div></div><div id="text_5271cb71"><div class="textstyle1">  <span class="textstyle5">PixelPulse</span>
+</div>
+</div><input type="text" id="searchBox" placeholder="Search this page..."><button id="searchBtn">Search</button>
+<div class="wsp_accordion" id="elem_91ac625"  style="vertical-align: top; position:relative; display: inline-block; margin:1px 0px 1px 0px;width:100%; height:140px; background:none; background:none;  height: auto;" >
+<button class="wsp_accordionButton" id="elem_91ac625_button" >
+Tetris
+<span class="wsp_accordionButtonIndicator" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); font-size:30pt" ></span>
+</button><div class="wsp_accordionContent" id="elem_91ac625_content" >
+<div class="wsp_accordionContentPadding" id="elem_91ac625_contentPadding" >
+<div id="text_33dab022"><div id="text_33dab022_padding" ><div class="textstyle1">  <span class="textstyle6">Tetris is a classic, addictive puzzle video game where players rotate and move falling geometric shapes (Tetriminos) to form complete horizontal lines in a grid, which then disappear, earning points and preventing the screen from filling up. Created by Russian computer scientist Alexey Pajitnov in 1984, its simple yet engaging design involves fitting blocks to create solid rows, with increasing speed as the game progresses, creating a challenge that tests spatial reasoning and quick decision-making.  For more details, click</span>
+  <span class="textstyle6"><a href="https://en.wikipedia.org/wiki/Tetris" target="_blank"> HERE.</a></span>
+</div>
+</div></div></div></div></div><script>
+var elem_91ac625_button_open = function()
+{
+   this.classList.toggle("active");
+	
+   var contentElm = this.nextElementSibling;
+	
+  if (contentElm.style.maxHeight) 
+  {
+      contentElm.style.maxHeight = null;
+  }  
+  else 
+  {
+     contentElm.style.maxHeight = contentElm.scrollHeight + "px";
+	 	
+  }
+}
+var elm = document.getElementById("elem_91ac625_button");
+elm.addEventListener("click", elem_91ac625_button_open);</script>
+<div class="wsp_accordion" id="elem_ade6698"  style="vertical-align: top; position:relative; display: inline-block; margin:1px 0px 1px 0px;width:100%; height:121px; background:none; background:none;  height: auto;" >
+<button class="wsp_accordionButton" id="elem_ade6698_button" >
+Pac-Man
+<span class="wsp_accordionButtonIndicator" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); font-size:30pt" ></span>
+</button><div class="wsp_accordionContent" id="elem_ade6698_content" >
+<div class="wsp_accordionContentPadding" id="elem_ade6698_contentPadding" >
+<div id="text_1f58b967"><div id="text_1f58b967_padding" ><div class="textstyle1">  <span class="textstyle6">Pac-Man is a classic 1980 arcade maze game where you control a yellow, circular character to eat all dots in a maze while avoiding four colorful ghosts (Blinky, Pinky, Inky, Clyde); eating large Power Pellets temporarily turns ghosts blue, allowing Pac-Man to eat them for points, making it a foundational non-violent game that became a massive pop culture phenomenon. For more details, click </span>
+  <span class="textstyle6"><a href="https://en.wikipedia.org/wiki/Pac-Man" target="_blank">HERE.</a></span>
+</div>
+</div></div></div></div></div><script>
+var elem_ade6698_button_open = function()
+{
+   this.classList.toggle("active");
+	
+   var contentElm = this.nextElementSibling;
+	
+  if (contentElm.style.maxHeight) 
+  {
+      contentElm.style.maxHeight = null;
+  }  
+  else 
+  {
+     contentElm.style.maxHeight = contentElm.scrollHeight + "px";
+	 	
+  }
+}
+var elm = document.getElementById("elem_ade6698_button");
+elm.addEventListener("click", elem_ade6698_button_open);</script>
+<div class="wsp_accordion" id="elem_47bc8f75"  style="vertical-align: top; position:relative; display: inline-block; margin:1px 0px 1px 0px;width:100%; height:113px; background:none; background:none;  height: auto;" >
+<button class="wsp_accordionButton" id="elem_47bc8f75_button" >
+Mario Kart
+<span class="wsp_accordionButtonIndicator" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); font-size:30pt" ></span>
+</button><div class="wsp_accordionContent" id="elem_47bc8f75_content" >
+<div class="wsp_accordionContentPadding" id="elem_47bc8f75_contentPadding" >
+<div id="text_409996f1"><div id="text_409996f1_padding" ><div class="textstyle1">  <span class="textstyle6">Mario Kart is a popular series of kart racing video games created by Nintendo, where players race karts using power-up items to hinder opponents or gain advantages. The games feature characters from the Super Mario franchise and are set on tracks based on locations from the Mario universe. The first game, Super Mario Kart, was released for the Super Nintendo Entertainment System (SNES) in 1992. For more details, click </span>
+  <span class="textstyle6"><a href="https://en.wikipedia.org/wiki/Mario_Kart" target="_blank">HERE.</a></span>
+</div>
+</div></div></div></div></div><script>
+var elem_47bc8f75_button_open = function()
+{
+   this.classList.toggle("active");
+	
+   var contentElm = this.nextElementSibling;
+	
+  if (contentElm.style.maxHeight) 
+  {
+      contentElm.style.maxHeight = null;
+  }  
+  else 
+  {
+     contentElm.style.maxHeight = contentElm.scrollHeight + "px";
+	 	
+  }
+}
+var elm = document.getElementById("elem_47bc8f75_button");
+elm.addEventListener("click", elem_47bc8f75_button_open);</script>
+  </div>
+</body>
+</html>
